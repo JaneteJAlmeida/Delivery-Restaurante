@@ -9,8 +9,6 @@ Sistema REST de delivery com autenticação JWT e gerenciamento de clientes, ped
 * **Documentação e Testes:** OpenAPI 3 / Swagger UI, JUnit 5, Mockito, JaCoCo
 * **Infraestrutura:** Docker Compose
 
-> **Nota de arquitetura:** Cada microserviço é uma aplicação Maven independente com banco Firebird próprio. O `api-gateway` atua apenas como roteador; cada serviço de negócio valida o token JWT de forma independente.
-
 ## Pré-requisitos
 * JDK 17 e Maven 3.8+
 * Docker Desktop (para os bancos Firebird)
@@ -60,11 +58,3 @@ Para rodar a suíte de testes unitários e gerar os relatórios de cobertura (Ja
 ```bash
 mvn clean verify
 ```
-* **Relatórios:** gerados em `*/target/site/jacoco/index.html`.
-* **Estratégia:** Testes unitários com JUnit 5 e Mockito cobrindo regras de negócio e exceções, utilizando H2 em memória para isolar a persistência.
-
-## Roadmap (Melhorias para Produção)
-* Externalizar a chave secreta do JWT e credenciais de banco via variáveis de ambiente.
-* Implementar migrações de banco versionadas (Flyway ou Liquibase).
-* Adicionar resiliência e observabilidade (Circuit Breaker, Rate Limiting, Distributed Tracing e logs estruturados).
-* Implementar paginação nas listagens e comunicação assíncrona via mensageria para desacoplar validações.
