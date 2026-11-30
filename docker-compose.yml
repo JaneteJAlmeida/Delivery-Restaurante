@@ -1,0 +1,26 @@
+services:
+  firebird-auth:
+    image: jacobalberty/firebird:v3.0
+    environment: { ISC_PASSWORD: masterkey, FIREBIRD_DATABASE: auth-service.fdb }
+    ports: ["3050:3050"]
+    volumes: ["firebird-auth:/firebird/data"]
+  firebird-cliente:
+    image: jacobalberty/firebird:v3.0
+    environment: { ISC_PASSWORD: masterkey, FIREBIRD_DATABASE: cliente-service.fdb }
+    ports: ["3051:3050"]
+    volumes: ["firebird-cliente:/firebird/data"]
+  firebird-pedido:
+    image: jacobalberty/firebird:v3.0
+    environment: { ISC_PASSWORD: masterkey, FIREBIRD_DATABASE: pedido-service.fdb }
+    ports: ["3052:3050"]
+    volumes: ["firebird-pedido:/firebird/data"]
+  firebird-entrega:
+    image: jacobalberty/firebird:v3.0
+    environment: { ISC_PASSWORD: masterkey, FIREBIRD_DATABASE: entrega-service.fdb }
+    ports: ["3053:3050"]
+    volumes: ["firebird-entrega:/firebird/data"]
+volumes:
+  firebird-auth:
+  firebird-cliente:
+  firebird-pedido:
+  firebird-entrega:
