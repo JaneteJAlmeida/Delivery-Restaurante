@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8083}
+spring:
+  application:
+    name: pedido-service
+  datasource:
+    url: ${DB_URL:jdbc:firebirdsql://127.0.0.1:3050/C:/firebird/data/pedido-service.fdb?encoding=UTF8}
+    username: ${DB_USER:SYSDBA}
+    password: ${DB_PASSWORD:masterkey}
+    driver-class-name: org.firebirdsql.jdbc.FBDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.FirebirdDialect
+app:
+  jwt:
+    secret: ${JWT_SECRET:troque-esta-chave-de-desenvolvimento-com-pelo-menos-32-caracteres}
+    expiration-ms: 3600000
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
